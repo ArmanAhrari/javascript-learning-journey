@@ -1,0 +1,86 @@
+
+// Exercise 1:
+// Write a program that finds all even numbers in an array
+// and stores them in a new array.
+
+const numbers = [13, 23, 12, 45, 22, 48, 66, 100];
+const evenNumbers = [];
+
+for (const number of numbers) {
+    if (number % 2 === 0) {
+        evenNumbers.push(number);
+    }
+}
+
+console.log(evenNumbers);
+
+
+//========================
+//========================
+
+// Exercise 2:
+// Use nested loops to print the following number pattern:
+// 1
+// 12
+// 123
+// 1234
+// 12345
+// 123456
+
+for (let row = 1; row <= 6; row++) {
+    let pattern = "";
+
+    for (let column = 1; column <= row; column++) {
+        pattern += column;
+    }
+
+    console.log(pattern);
+}
+
+
+//========================
+//========================
+
+
+
+// Exercise 3:
+// Write a program that removes duplicate values from an array
+// and stores only unique values in a new array.
+
+const numbers = [4, 2, 34, 4, 1, 12, 1, 4];
+const uniqueNumbers = [];
+
+for (let index = 0; index < numbers.length; index++) {
+    if (uniqueNumbers.indexOf(numbers[index]) === -1) {
+        uniqueNumbers.push(numbers[index]);
+    }
+}
+
+console.log(uniqueNumbers);
+
+
+//========================
+//========================
+
+
+
+// Exercise 4:
+// Write a program that checks the lengths of three sides
+// and determines whether the triangle is equilateral,
+// isosceles, or scalene.
+
+const sideA = 5;
+const sideB = 3;
+const sideC = 5;
+
+if (sideA === sideB && sideB === sideC) {
+    console.log("Equilateral triangle");
+} else if (
+    sideA === sideB ||
+    sideA === sideC ||
+    sideB === sideC
+) {
+    console.log("Isosceles triangle");
+} else {
+    console.log("Scalene triangle");
+}
