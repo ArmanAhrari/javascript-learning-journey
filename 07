@@ -1,0 +1,153 @@
+
+// 1. If and Else Statements
+
+const number = 10;
+
+if (number > 8) {
+    console.log(`${number} is greater than 8`);
+} else {
+    console.log(`${number} is less than or equal to 8`);
+}
+
+// 2. Positive, Negative, or Zero
+
+const checkedNumber = 4;
+
+if (checkedNumber > 0) {
+    console.log("The number is positive");
+} else if (checkedNumber < 0) {
+    console.log("The number is negative");
+} else {
+    console.log("The number is zero");
+}
+
+// 3. Checking Data Types and Values
+
+const validatedNumber = 10;
+
+if (typeof validatedNumber === "number" && validatedNumber >= 0) {
+    console.log("This is a valid non-negative number");
+} else {
+    console.log("This is not a valid non-negative number");
+}
+
+// 4. If, Else If, and Else with Strings
+
+const userName = "arman";
+
+if (userName === "arman") {
+    console.log("You are Arman");
+} else if (userName === "ali") {
+    console.log("You are Ali");
+} else {
+    console.log("I don't know you");
+}
+
+// 5. Switch Statement
+
+switch (userName) {
+    case "arman":
+        console.log("You are Arman");
+        break;
+    case "ali":
+        console.log("You are Ali");
+        break;
+    default:
+        console.log("I don't know you");
+}
+
+// 6. For Loop
+
+for (let index = 1; index <= 10; index++) {
+    console.log(index);
+}
+
+// 7. Looping Through Arrays with For
+
+const numbers = [2, 4, 6, 8];
+
+for (let index = 0; index < numbers.length; index++) {
+    console.log(numbers[index] * 2);
+}
+
+// 8. For...Of Loop (Arrays)
+
+const evenNumbers = [2, 4, 6, 8];
+
+for (const number of evenNumbers) {
+    console.log(number * 2);
+}
+
+// 9. For...In Loop (Objects)
+
+const user = {
+    name: "arman",
+    lastName: "ahrari",
+    age: 23
+};
+
+for (const key in user) {
+    console.log(key, user[key]);
+}
+
+// 10. Another For Loop Example
+
+for (let index = 0; index <= 10; index++) {
+    console.log(index);
+}
+
+// 11. While Loop
+
+let counter = 10;
+
+while (counter <= 20) {
+    console.log(counter);
+    counter++;
+}
+
+// 12. While Loop with a Condition
+
+let isRunning = true;
+let count = 1;
+
+while (isRunning) {
+    console.log(count);
+    count++;
+
+    if (count === 10) {
+        isRunning = false;
+    }
+}
+
+// 13. Do...While Loop
+
+let doWhileCounter = 11;
+
+do {
+    console.log(doWhileCounter);
+    doWhileCounter++;
+} while (doWhileCounter < 10);
+
+// 14. Break Statement
+
+const mixedValues = [1, 2, 3, 4, "f", 5, 6];
+
+for (const value of mixedValues) {
+    if (typeof value !== "number") {
+        break;
+    }
+
+    console.log(value);
+}
+
+// 15. Continue Statement
+
+const mixedNumbers = [1, 2, 3, 4, "f", 5, 6];
+
+for (const value of mixedNumbers) {
+    if (typeof value !== "number") {
+        continue;
+    }
+
+    console.log(value);
+}
