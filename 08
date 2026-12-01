@@ -1,0 +1,171 @@
+
+// ==========================================
+// 1. Basic Functions
+// ==========================================
+
+// Function without parameters
+function showMessage() {
+    console.log("Hi!");
+}
+
+showMessage();
+
+// Function with one parameter
+function multiplyByTwo(number) {
+    const result = number * 2;
+    console.log(result);
+}
+
+multiplyByTwo(3);
+
+
+// ==========================================
+// 2. Functions with Parameters and Return
+// ==========================================
+
+// Function with two parameters
+function sumNumbers(number1, number2) {
+    const result = number1 + number2;
+    console.log(result);
+}
+
+sumNumbers(2, 2);
+
+// Function with return statement
+function calculateSum(number1, number2) {
+    const result = number1 + number2;
+    return result;
+}
+
+const sumResult = calculateSum(2, 3);
+console.log(`The result is ${sumResult}`);
+
+
+// ==========================================
+// 3. Scope
+// ==========================================
+
+// Global Scope
+const userName = "Arman";
+
+function displayUserName() {
+    console.log(userName);
+}
+
+displayUserName();
+
+// Local Scope
+function displayAge() {
+    const age = 36;
+    console.log(age);
+}
+
+displayAge();
+
+// Block Scope
+{
+    const city = "Shiraz";
+    let country = "Iran";
+
+    console.log(city);
+    console.log(country);
+}
+
+
+// ==========================================
+// 4. Function Declaration
+// ==========================================
+
+function greetUser(name) {
+    console.log(`You are ${name}`);
+}
+
+greetUser("Arman");
+
+
+// ==========================================
+// 5. Function Expression
+// ==========================================
+
+const greetUserExpression = function (name) {
+    console.log(`You are ${name}`);
+};
+
+greetUserExpression("Ali");
+
+
+// ==========================================
+// 6. Anonymous Function
+// ==========================================
+
+// An anonymous function is a function without a name.
+const anonymousFunction = function () {
+    console.log("This is an anonymous function!");
+};
+
+anonymousFunction();
+
+
+// ==========================================
+// 7. IIFE (Immediately Invoked Function Expression)
+// ==========================================
+
+// IIFE without parameters
+(function () {
+    console.log("This is an IIFE function!");
+})();
+
+// IIFE with parameters
+(function (name) {
+    console.log(`You are ${name}`);
+})("Arman");
+
+
+// ==========================================
+// 8. Arrow Functions
+// ==========================================
+
+// Arrow function with return statement
+const addNumbers = (number1, number2) => {
+    return number1 + number2;
+};
+
+const additionResult = addNumbers(1, 2);
+console.log(additionResult);
+
+// Arrow function with implicit return
+const addNumbersShort = (number1, number2) => number1 + number2;
+
+const shortResult = addNumbersShort(1, 2);
+console.log(shortResult);
+
+// Arrow function with multiple statements
+const calculateValues = (number1, number2) => {
+    const firstValue = number1 + 2;
+    const secondValue = number2 * 2;
+
+    return firstValue + secondValue;
+};
+
+const calculationResult = calculateValues(1, 2);
+console.log(calculationResult);
+
+
+// ==========================================
+// 9. Callback Functions
+// ==========================================
+
+// Callback function
+const showResult = (number) => {
+    console.log(`Your number is ${number}`);
+};
+
+// Function that accepts a callback
+const calculateSquareOfSum = (number1, number2, callback) => {
+    const sum = number1 + number2;
+    const result = sum ** 2;
+
+    callback(result);
+};
+
+calculateSquareOfSum(2, 2, showResult);
