@@ -1,0 +1,66 @@
+
+// ==========================================
+// Exercise: Count Letters in a String
+// ==========================================
+
+// 1. Arrow Function
+const countLetters = (str, letter) => {
+    str = str.toLowerCase();
+    letter = letter.toLowerCase();
+
+    let counter = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === letter) {
+            counter++;
+        }
+    }
+
+    return counter;
+};
+
+const arrowResult = countLetters("salam arman ost", "a");
+console.log(arrowResult);
+
+
+// ==========================================
+// 2. Function Declaration
+// ==========================================
+
+function countLettersDeclaration(str, letter) {
+    str = str.toLowerCase();
+    letter = letter.toLowerCase();
+
+    let counter = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === letter) {
+            counter++;
+        }
+    }
+
+    return counter;
+}
+
+const declarationResult = countLettersDeclaration("salam arman ost", "a");
+console.log(declarationResult);
+
+
+// ==========================================
+// 3. IIFE (Immediately Invoked Function Expression)
+// ==========================================
+
+(function (str, letter) {
+    str = str.toLowerCase();
+    letter = letter.toLowerCase();
+
+    let counter = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === letter) {
+            counter++;
+        }
+    }
+
+    console.log(counter);
+})("salam arman ost", "a");
