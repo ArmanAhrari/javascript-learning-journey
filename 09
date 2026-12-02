@@ -1,0 +1,244 @@
+
+// ==========================================
+// JavaScript Array Methods
+// ==========================================
+
+// 1. forEach() - Loop Through Array Elements
+
+const numbers = [2, 4, 5, 6, 8];
+const doubledNumbers = [];
+
+numbers.forEach((number) => {
+    doubledNumbers.push(number * 2);
+});
+
+console.log(doubledNumbers);
+
+
+// 2. map() - Create a New Array
+
+const tripledNumbers = numbers.map((number) => {
+    const result = number * 3;
+    return result;
+});
+
+console.log(tripledNumbers);
+
+
+// 3. find() - Find the First Matching Element
+
+const foundNumber = numbers.find((number) => {
+    const isMatch = number === 5;
+    return isMatch;
+});
+
+console.log(foundNumber);
+
+
+// 4. findIndex() - Find the Index of an Element
+
+const foundIndex = numbers.findIndex((number) => {
+    const isMatch = number === 5;
+    return isMatch;
+});
+
+console.log(foundIndex);
+
+
+// 5. filter() - Filter Array Elements
+
+const repeatedNumbers = [2, 4, 5, 6, 8, 5];
+
+const filteredNumbers = repeatedNumbers.filter((number) => {
+    const isMatch = number === 5;
+    return isMatch;
+});
+
+console.log(filteredNumbers);
+
+
+// 6. forEach() - Calculate the Sum of Elements
+
+const sumNumbers = [2, 4, 5, 6, 8, 5];
+let totalSum = 0;
+
+sumNumbers.forEach((number) => {
+    totalSum = totalSum + number;
+});
+
+console.log(totalSum);
+
+
+// 7. reduce() - Reduce Array to a Single Value
+
+const reducedSum = sumNumbers.reduce((accumulator, currentValue) => {
+    const result = accumulator + currentValue;
+    return result;
+}, 0);
+
+console.log(reducedSum);
+
+
+// 8. every() - Check if All Elements Match
+
+const numericData = [1, 2, 3, 4];
+
+const areAllNumbers = numericData.every((value) => {
+    const isNumber = typeof value === "number";
+    return isNumber;
+});
+
+console.log(areAllNumbers);
+
+
+// 9. every() - Check an Array with Mixed Types
+
+const mixedData = [1, "2", 3, 4];
+
+const areAllNumeric = mixedData.every((value) => {
+    return typeof value === "number";
+});
+
+console.log(areAllNumeric);
+
+
+// 10. some() - Check if at Least One Element Matches
+
+const mixedNumbers = [1, "2", "3", "4"];
+
+const hasNumber = mixedNumbers.some((value) => {
+    const isNumber = typeof value === "number";
+    return isNumber;
+});
+
+console.log(hasNumber);
+
+
+// 11. some() - Check an Array with Mixed Types
+
+const anotherMixedData = [1, "2", 3, 4];
+
+const containsNumber = anotherMixedData.some((value) => {
+    return typeof value === "number";
+});
+
+console.log(containsNumber);
+
+
+// ==========================================
+// JavaScript this Keyword
+// ==========================================
+
+
+// 12. this in the Global Scope
+
+globalThis.age = 23;
+
+function showAge() {
+    console.log(this.age);
+}
+
+showAge();
+
+
+// 13. this Inside an Object Method
+
+const user = {
+    name: "Arman",
+
+    showDetails: function () {
+        console.log(this);
+    },
+};
+
+user.showDetails();
+
+
+// 14. this with Object Method Shorthand
+
+const userInfo = {
+    name: "Arman",
+
+    showName() {
+        console.log(this.name);
+    },
+};
+
+userInfo.showName();
+
+
+// 15. Losing this Context
+
+const showUserDetails = user.showDetails;
+
+showUserDetails();
+
+
+// 16. this Inside an Arrow Function
+
+const arrowUser = {
+    name: "Arman",
+
+    show() {
+        const showThis = () => {
+            console.log(this.name);
+        };
+
+        showThis();
+    },
+};
+
+arrowUser.show();
+
+
+// 17. this with Global Variables
+
+globalThis.name = "Arman";
+
+function sayMyName() {
+    console.log(`Your name is ${this.name}`);
+}
+
+sayMyName();
+
+
+// 18. Passing Arguments to a Function
+
+globalThis.name = "Arman";
+
+function introduceUser(age, lastName) {
+    console.log(age, lastName);
+    console.log(`Your name is ${this.name}`);
+}
+
+introduceUser(22, "Ahrari");
+
+
+// 19. bind() - Permanently Set this Context
+
+// bind() returns a new function with a fixed this value.
+
+const ali = { name: "Ali" };
+
+const boundFunction = introduceUser.bind(ali, 23, "Karimi");
+
+boundFunction();
+
+
+// 20. call() - Set this and Call a Function
+
+// call() executes the function immediately.
+// Arguments are passed individually.
+
+const shayan = { name: "Shayan" };
+
+introduceUser.call(shayan, 26, "Nazari");
+
+
+// 21. apply() - Set this and Pass Arguments as an Array
+
+// apply() works like call(), but arguments are passed as an array.
+
+const reza = { name: "Reza" };
+
+introduceUser.apply(reza, [29, "Hashemi"]);
