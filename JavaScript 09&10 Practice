@@ -1,0 +1,105 @@
+
+// ==========================================
+// Challenge 1: Find Customers by Age
+// ==========================================
+
+// Find customers older than 60 and younger than 10.
+
+const customers = [
+    {
+        id: 1,
+        firstName: "Abby",
+        lastName: "Thomas",
+        gender: "M",
+        married: true,
+        age: 32,
+        expense: 500,
+        purchased: ["Shampoo", "Toys", "Book"],
+    },
+    {
+        id: 2,
+        firstName: "Jerry",
+        lastName: "Tom",
+        gender: "M",
+        married: true,
+        age: 64,
+        expense: 100,
+        purchased: ["Stick", "Blade"],
+    },
+    {
+        id: 3,
+        firstName: "Dianna",
+        lastName: "Cherry",
+        gender: "F",
+        married: true,
+        age: 22,
+        expense: 1500,
+        purchased: ["Lipstick", "Nail Polish", "Bag", "Book"],
+    },
+    {
+        id: 4,
+        firstName: "Dev",
+        lastName: "Currian",
+        gender: "M",
+        married: true,
+        age: 82,
+        expense: 90,
+        purchased: ["Book"],
+    },
+    {
+        id: 5,
+        firstName: "Maria",
+        lastName: "Gomes",
+        gender: "F",
+        married: false,
+        age: 7,
+        expense: 300,
+        purchased: ["Toys"],
+    },
+];
+
+
+// Find customers older than 60.
+const customersOver60 = customers.filter((customer) => {
+    return customer.age > 60;
+});
+
+console.log("Customers older than 60:");
+console.log(customersOver60);
+
+
+// Find customers younger than 10.
+const customersUnder10 = customers.filter((customer) => {
+    return customer.age < 10;
+});
+
+console.log("Customers younger than 10:");
+console.log(customersUnder10);
+
+
+// ==========================================
+// Challenge 2: Build Customer Titles and Full Names
+// ==========================================
+
+// Add a title and full name to each customer.
+
+const customersWithTitles = customers.map((customer) => {
+    let title = "";
+
+    if (customer.gender === "M") {
+        title = "Mr.";
+    } else if (customer.gender === "F" && customer.married) {
+        title = "Mrs.";
+    } else {
+        title = "Miss";
+    }
+
+    return {
+        ...customer,
+        title: title,
+        fullName: `${title} ${customer.firstName} ${customer.lastName}`,
+    };
+});
+
+console.log("Customers with titles and full names:");
+console.log(customersWithTitles);
