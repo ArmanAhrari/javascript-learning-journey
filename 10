@@ -1,0 +1,209 @@
+
+// ==========================================
+// 1. Basic Object Properties
+// ==========================================
+
+const userData = {
+    firstName: "Arman",
+    lastName: "Ahrari",
+};
+
+const fullName = `${userData.firstName} ${userData.lastName}`;
+
+console.log(fullName);
+
+
+// ==========================================
+// 2. Getter
+// ==========================================
+
+// A getter allows us to access a function like a property.
+const userDataGetter = {
+    firstName: "Ali",
+    lastName: "Mohammady",
+
+    get fullName() {
+        return `${this.firstName} ${this.lastName}`;
+    },
+};
+
+console.log(userDataGetter.fullName);
+
+
+// ==========================================
+// 3. Getter with Updated Properties
+// ==========================================
+
+const userDataUpdated = {
+    firstName: "Arman",
+    lastName: "Ahrari",
+
+    get fullName() {
+        return `${this.firstName} ${this.lastName}`;
+    },
+};
+
+userDataUpdated.firstName = "Ses";
+userDataUpdated.lastName = "Oss";
+
+console.log(userDataUpdated.fullName);
+
+
+// ==========================================
+// 4. Setter
+// ==========================================
+
+// A setter allows us to assign a value to a property
+// and execute custom logic when that value changes.
+
+const userDataSetter = {
+    firstName: "Arman",
+    lastName: "Ahrari",
+
+    set fullName(value) {
+        console.log(value);
+    },
+};
+
+userDataSetter.fullName = "Gert Fdir";
+
+
+// ==========================================
+// 5. Setter with String Manipulation
+// ==========================================
+
+// A setter can split a full name into separate properties.
+
+const userDataSplit = {
+    firstName: "Arman",
+    lastName: "Ahrari",
+
+    set fullName(value) {
+        const [firstName, lastName] = value.split(" ");
+
+        this.firstName = firstName;
+        this.lastName = lastName;
+    },
+};
+
+userDataSplit.fullName = "Mohsen Aosavi";
+
+console.log(userDataSplit);
+
+
+// ==========================================
+// 6. Local Variable in a Function
+// ==========================================
+
+// The counter resets every time the function is called.
+
+const like = () => {
+    let likeCounter = 0;
+
+    likeCounter++;
+
+    return likeCounter;
+};
+
+console.log(like());
+console.log(like());
+console.log(like());
+console.log(like());
+
+
+// ==========================================
+// 7. Global Variable and Function State
+// ==========================================
+
+// The counter keeps its value between function calls.
+
+let likeCounter2 = 0;
+
+const like2 = () => {
+    likeCounter2++;
+
+    return likeCounter2;
+};
+
+console.log(like2());
+console.log(like2());
+console.log(like2());
+console.log(like2());
+
+// Increase the counter by 10.
+likeCounter2 += 10;
+
+console.log(like2());
+
+
+// ==========================================
+// 8. Closure
+// ==========================================
+
+// A closure remembers variables from its outer function
+// even after the outer function has finished executing.
+
+function createLikeCounter() {
+    let counter = 0;
+
+    return function () {
+        counter++;
+
+        return counter;
+    };
+}
+
+const increaseLike = createLikeCounter();
+
+console.log(increaseLike());
+console.log(increaseLike());
+console.log(increaseLike());
+console.log(increaseLike());
+console.log(increaseLike());
+
+
+// ==========================================
+// 9. Independent Closures
+// ==========================================
+
+// Each closure has its own private counter.
+
+const increaseLike2 = createLikeCounter();
+
+console.log(increaseLike2());
+console.log(increaseLike2());
+console.log(increaseLike2());
+
+
+// ==========================================
+// 10. Pure Function
+// ==========================================
+
+// A pure function returns the same output
+// for the same input without changing external data.
+
+const duplicateNumber = (number) => number * 2;
+
+console.log(duplicateNumber(2));
+console.log(duplicateNumber(2));
+console.log(duplicateNumber(2));
+console.log(duplicateNumber(2));
+
+
+// ==========================================
+// 11. Impure Function
+// ==========================================
+
+// An impure function can modify external data
+// and cause side effects.
+
+let userName = "Arman";
+
+const duplicateNumberImpure = (number) => {
+    userName = "Ali";
+
+    return number * 2;
+};
+
+console.log(duplicateNumberImpure(2));
+console.log(userName);
