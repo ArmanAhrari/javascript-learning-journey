@@ -1,0 +1,78 @@
+// Math objeckt
+
+
+console.log(Math);
+console.log(Math.PI);
+
+
+
+// گرد کردن بصورت اصولی 
+const number = 5.32;
+const result = Math.round(number);
+console.log(result);
+
+
+
+// گرد به سمت بالا در هر صورت 
+const number2 = 2.66;
+const result2 = Math.ceil(number2);
+console.log(result2);
+
+
+// در هر صورت به سمت پایین گرد میکند 
+const number3 = 2.66;
+const result3 = Math.floor(number3);
+console.log(result3);
+
+
+
+// حذف مقادیر بعد اعشار 
+const number4 = 2.66;
+const result4 = Math.trunc(number4);
+console.log(result4);
+
+
+
+// به توان رساندن با متد 
+console.log(Math.pow(2, 3));
+
+
+// جز گیری 
+console.log(Math.sqrt(4))
+
+
+
+// قدرمطلق عدد را به ما میدهد 
+console.log(Math.abs(5))
+
+
+console.log(Math.sin(Math.PI));
+
+console.log(Math.log(160));
+
+
+
+const result7 = Math.min(1, 4, 7, 5, 3);
+console.log(result7);
+
+
+const result5 = Math.max(54, 64, 78, 65, 4, 765, 56);
+console.log(result5);
+
+
+
+const num3 = [54, 64, 78, 65, 4, 765, 56];
+const result6 = Math.max(...num3);
+console.log(result6);
+
+
+const random = Math.random(); //0 < x > 1
+console.log(random);
+
+
+const random2 = Math.random(); //0 < x > 10
+console.log(random2 * 10);
+
+
+const random3 = Math.random(); //0 < x > 55
+console.log(random3 * 55);
