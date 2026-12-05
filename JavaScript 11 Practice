@@ -1,0 +1,33 @@
+
+// ==========================================
+// Exercise: Random Number Generator
+// ==========================================
+
+// Generate a random integer within a given range.
+const generateRandomNumber = (max, min) => {
+    if (max === undefined && min === undefined) {
+        return 0;
+    }
+
+    if (min === undefined) {
+        min = 0;
+    }
+
+    const result = min + Math.floor(Math.random() * (max - min + 1));
+
+    return result;
+};
+
+
+// ==========================================
+// Test Cases
+// ==========================================
+
+// Generate a random number between 0 and 20.
+console.log(generateRandomNumber(20));
+
+// Generate a random number between 20 and 60.
+console.log(generateRandomNumber(60, 20));
+
+// Return 0 when no arguments are provided.
+console.log(generateRandomNumber());
