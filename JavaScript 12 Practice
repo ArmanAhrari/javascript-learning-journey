@@ -1,0 +1,31 @@
+
+// ==========================================
+// Exercise: Calculate Age in Days
+// ==========================================
+
+// Calculate the number of days since birth.
+const calculateAgeInDays = (birthDate) => {
+    const birthTimestamp = new Date(birthDate).getTime();
+    const currentTimestamp = new Date().getTime();
+
+    const ageInMilliseconds = currentTimestamp - birthTimestamp;
+
+    const millisecondsPerDay = 24 * 60 * 60 * 1000;
+
+    const ageInDays = Math.floor(
+        ageInMilliseconds / millisecondsPerDay
+    );
+
+    return ageInDays;
+};
+
+
+// ==========================================
+// Test Cases
+// ==========================================
+
+// Calculate the age in days.
+console.log(calculateAgeInDays("2002-07-04"));
+
+// Convert days into an approximate number of years.
+console.log(calculateAgeInDays("2002-07-04") / 365);
